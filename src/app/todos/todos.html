@@ -1,0 +1,24 @@
+<!-- <p>todos works!</p> -->
+<!-- @for (todo of todoItems(); track todo.id) {
+    <p>{{todo.title}}</p>
+} -->
+
+<h3> Todos List</h3>
+
+<!-- structural directive -->
+ <!-- NgIf  -->
+@if (!todoItems().length){
+    <p>Loading ...</p>
+}
+
+<form>
+    <label>Filter Todos</label>
+    <input name="searchTerm" [(ngModel)]="searchTerm" placeholder="Search todos">
+</form>
+
+
+<ul class="todos">
+    @for (todo of todoItems() | filterTodos : searchTerm(); track todo.id) {
+        <app-todo-item (todoToggled)="updateTodoItem($event)" [todo]="todo"></app-todo-item>
+    }
+</ul>

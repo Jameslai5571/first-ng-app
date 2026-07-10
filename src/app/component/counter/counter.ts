@@ -1,0 +1,26 @@
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  imports: [],
+  templateUrl: './counter.html',
+  styleUrl: './counter.scss',
+})
+export class Counter {
+  counterValue = signal(0);
+
+  Increment(){
+    // this.counterValue.set(this.counterValue() + 1);
+    this.counterValue.update((val) => val + 1);
+  }
+
+  Decrement(){
+    this.counterValue.update((val) => val - 1);
+
+  }
+
+  Reset(){
+    this.counterValue.set(0);
+  }
+
+}
